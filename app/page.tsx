@@ -21,6 +21,7 @@ import {
   Zap,
   Shield,
   Clock,
+  PlayCircle,
 } from "lucide-react"
 import Image from "next/image"
 
@@ -116,6 +117,27 @@ export default function HomePage() {
     { id: 12, image: "/images/project-12.jpg", title: "Elegantná inštalácia s tapetou" },
     { id: 13, image: "/images/project-13.jpg", title: "Inštalácia Midea z diaľky" },
     { id: 14, image: "/images/project-14.jpg", title: "Midea detajl" }
+  ]
+
+  const projectVideos = [
+    {
+      id: 1,
+      src: "/videos/hlklima-realizacia-klimatizacie-1.mp4",
+      title: "Realizácia klimatizácie HLKlima",
+      description: "Krátka ukážka práce pri montáži klimatizačného systému.",
+    },
+    {
+      id: 2,
+      src: "/videos/hlklima-realizacia-klimatizacie-2.mp4",
+      title: "Detail montáže a prevedenia",
+      description: "Pohľad na čisté technické spracovanie a dokončenie inštalácie.",
+    },
+    {
+      id: 3,
+      src: "/videos/hlklima-realizacia-klimatizacie-3.mp4",
+      title: "Ukážka hotovej inštalácie",
+      description: "Video z realizácie klimatizácie pre lepšiu predstavu o výsledku.",
+    },
   ]
 
   const features = [
@@ -216,6 +238,12 @@ export default function HomePage() {
               className="text-sm font-medium text-gray-700 hover:text-cyan-600 transition-colors"
             >
               Projekty
+            </button>
+            <button
+              onClick={() => scrollToSection("videos")}
+              className="text-sm font-medium text-gray-700 hover:text-cyan-600 transition-colors"
+            >
+              Videá
             </button>
             <button
               onClick={() => scrollToSection("about")}
@@ -409,6 +437,48 @@ export default function HomePage() {
                   </h3>
                 </CardContent>
               </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Videos Section */}
+      <section id="videos" className="py-16 sm:py-20 bg-slate-950 text-white">
+        <div className="container px-4">
+          <div className="mx-auto mb-10 max-w-3xl space-y-4 text-center sm:mb-14">
+            <Badge className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white">Video realizácie</Badge>
+            <h2 className="text-3xl font-bold lg:text-4xl">Pozrite si montáže v praxi</h2>
+            <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Reálne ukážky práce HLKlima pomáhajú vidieť kvalitu montáže, detail prevedenia a výsledok ešte pred
+              konzultáciou.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:gap-6 lg:grid-cols-3">
+            {projectVideos.map((video) => (
+              <article
+                key={video.id}
+                className="overflow-hidden rounded-lg border border-white/10 bg-white/5 shadow-xl shadow-black/20"
+              >
+                <div className="aspect-[9/16] max-h-[72vh] overflow-hidden bg-black sm:aspect-[4/5] lg:aspect-[9/16]">
+                  <video
+                    className="h-full w-full object-contain"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={video.title}
+                  >
+                    <source src={video.src} type="video/mp4" />
+                    Váš prehliadač nepodporuje prehrávanie videa.
+                  </video>
+                </div>
+                <div className="space-y-2 p-4 sm:p-5">
+                  <div className="flex items-center gap-2 text-cyan-300">
+                    <PlayCircle className="h-5 w-5 shrink-0" />
+                    <h3 className="text-lg font-semibold text-white">{video.title}</h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-slate-300">{video.description}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
